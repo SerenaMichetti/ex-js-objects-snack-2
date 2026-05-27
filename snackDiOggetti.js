@@ -35,3 +35,26 @@ in entrambri i console.log verrà stampato 'salad' poichè l'array non riceve un
 
 // Quanti oggetti sono stati creati in memoria durante l'esecuzione di questo codice?
 sono stati creati due oggetti grazie allo spread operator
+
+
+
+// 🏆 Code Question 3
+// const hamburger = { 
+//     name: "Cheese Burger", 
+//     weight: 250,
+//     maker: {
+//         name: "Anonymous Chef",
+//         restaurant: {
+//             name: "Hyur's Burgers",
+//             address: "Main Street, 123",
+//             isOpen: true,
+//         },
+//         age: 29
+//     }
+// };
+// ​
+// const secondBurger = structuredClone(hamburger);
+// const thirdBurger = structuredClone(hamburger);
+// Quanti oggetti sono stati creati in memoria durante l'esecuzione di questo codice?
+
+in memoria avremo 3 oggetti totali, due copiati
