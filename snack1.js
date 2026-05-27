@@ -13,3 +13,25 @@ in entrambi i console.log verrà stampata la stringa 'double cheese burger'
 // Quanti oggetti sono stati creati in memoria durante l'esecuzione di questo codice?
 
 è stato creato un solo oggetto in memoria 
+
+
+
+// 🏆 Code Question 2
+// const hamburger = { 
+//     name: "Cheese Burger", 
+//     weight: 250,
+//     ingredients: ["Cheese", "Meat", "Bread", "Tomato"]
+// };
+// ​
+// const secondBurger = {...hamburger};
+// secondBurger.ingredients[0] = "Salad";
+// ​
+// console.log(hamburger.ingredients[0]); // ?
+// console.log(secondBurger.ingredients[0]); // ?
+// P.S.: Ricordati che gli Array, come gli oggetti, sono dei Reference Type (Tipi di Riferimento)!
+// Senza lanciare il codice, riesci a prevedere cosa viene stampato in console?
+
+in entrambri i console.log verrà stampato 'salad' poichè l'array non riceve una copia indipendente
+
+// Quanti oggetti sono stati creati in memoria durante l'esecuzione di questo codice?
+sono stati creati due oggetti grazie allo spread operator
