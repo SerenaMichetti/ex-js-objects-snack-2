@@ -58,3 +58,31 @@ sono stati creati due oggetti grazie allo spread operator
 // Quanti oggetti sono stati creati in memoria durante l'esecuzione di questo codice?
 
 in memoria avremo 3 oggetti totali, due copiati
+
+
+
+// 🏆 Code Question 4
+// const chef = {
+//     name: "Chef Hyur",
+//     age: 29,
+//     makeBurger: (num = 1) => {
+//         console.log(`Ecco ${num} hamburger per te!`);
+//     },
+// }
+// ​
+// const restaurant = {
+//     name: "Hyur's Burgers",
+//     address: {
+//         street: 'Main Street',
+//         number: 123,
+//     },
+//     openingDate: new Date(2025, 3, 11),
+//     isOpen: false,
+// };
+// Qual è il metodo migliore per clonare l’oggetto chef, e perché?
+
+il metodo igliore è lo spread operator perchè  crea una copia dell'oggetto ed è l'unico metodo che ti permette di copiare anche le funzioni al suo interno
+
+// Qual è il metodo migliore per clonare l’oggetto restaurant, e perché?
+
+il metodo migliore è lo structuredClone() perchè crea una copia dell'oggetto e ti permette di copiare anche gli ggetti complessi al suo interno
