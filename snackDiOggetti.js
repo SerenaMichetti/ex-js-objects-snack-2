@@ -119,3 +119,78 @@ il metodo migliore è lo structuredClone() perchè crea una copia dell'oggetto e
 // Quanti oggetti sono stati creati in memoria durante l'esecuzione di questo codice?
 
 sono stati creati cinque oggetti in totale
+
+
+
+
+// 🎯 Code Question 6 (Bonus)
+// const chef = {
+//     name: "Chef Hyur",
+//     age: 29,
+//     makeBurger: (num = 1) => {
+//         console.log(`Ecco ${num} hamburger per te!`);
+//     },
+//     restaurant: {
+//         name: "Hyur's Burgers",
+//         welcomeClient: () => {
+//             console.log("Benvenuto!");
+//         },
+//         address: {
+//             street: 'Main Street',
+//             number: 123,
+//             showAddress: () => {
+//                 console.log("Main Street 123");
+//             }
+//         },
+//         isOpen: true,
+//     }
+// }
+// Qual è il metodo migliore per clonare l’oggetto chef, e perché?
+
+non possiamo utilizzare metodi che abbiamo visto sopra ma dovremmo applicare una funzione ricorsiva
+
+// LA FUNZIONE RICORSIVA PER CLONARLO
+function deepClone(obj) {
+    // Se non è un oggetto (o è null), restituisci il valore primitivo o la funzione
+    if (obj === null || typeof obj !== 'object') {
+        return obj; 
+    }
+
+    // Crea un nuovo array o un nuovo oggetto vuoto
+    const clone = Array.isArray(obj) ? [] : {};
+
+    // Cicla dentro l'oggetto e clona ricorsivamente ogni proprietà
+    for (let key in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, key)) {
+            clone[key] = deepClone(obj[key]);
+        }
+    }
+
+    return clone;
+}
+
+// Creiamo il clone perfetto usando la funzione
+const chefClonato = deepClone(chef);
+
+// --- VERIFICA ---
+
+// Modifichiamo il ristorante nel clone
+chefClonato.restaurant.name = "Smash Burger Academy";
+chefClonato.restaurant.address.number = 999;
+chefClonato.age = 35;
+
+console.log("--- CONTROLLO MODIFICHE ---");
+
+// L'originale è rimasto intatto?
+console.log("Nome ristorante originale:", chef.restaurant.name); // Stampà: "Hyur's Burgers"
+console.log("Età originale:", chef.age);                         // Stampa: 29 
+
+// Il clone ha le modifiche?
+console.log("Nome ristorante clonato:", chefClonato.restaurant.name); // Stampa: "Smash Burger Academy"
+console.log("Età clonata:", chefClonato.age);                         // Stampa: 35
+
+console.log("--- CONTROLLO METODI (FUNZIONI) ---");
+
+// Le funzioni dentro il clone funzionano ancora?
+chefClonato.makeBurger(2);                          // Stampa: "Ecco 2 hamburger per te!"
+chefClonato.restaurant.address.showAddress();       // Stampa: "Main Street 123"
